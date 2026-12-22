@@ -8,7 +8,7 @@ Tugas Besar Analisis Kompleksitas Algoritma (CAK2BAB2)
 
 ## Struktur Direktori
 - `data/` : Dataset inventori (`Grocery_Inventory_and_Sales_Dataset.csv`)
-- `src/app/` : Kode sumber aplikasi Java
+- `src/app/` : Source Code Java
 
 ## Cara Kompilasi & Eksekusi (Terminal)
 Pastikan terminal berada di dalam folder utama repository, lalu jalankan:
