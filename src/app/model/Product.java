@@ -4,13 +4,15 @@ public class Product {
     private String productId;
     private String productName;
     private String category;
+    private String supplierName;
     private int stockQuantity;
     private double unitPrice;
 
-    public Product(String productId, String productName, String category, int stockQuantity, double unitPrice) {
+    public Product(String productId, String productName, String category, String supplierName, int stockQuantity, double unitPrice) {
         this.productId = productId;
         this.productName = productName;
         this.category = category;
+        this.supplierName = supplierName;
         this.stockQuantity = stockQuantity;
         this.unitPrice = unitPrice;
     }
@@ -25,6 +27,10 @@ public class Product {
 
     public String getCategory() {
         return category;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
     }
 
     public int getStockQuantity() {

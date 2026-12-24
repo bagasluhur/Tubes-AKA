@@ -4,7 +4,7 @@ import app.model.Product;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SelectionSortStrategy {
+public class SelectionSortStrategy implements SortStrategy {
     
     @Override
     public String getAlgorithmName() {
@@ -35,5 +35,7 @@ public class SelectionSortStrategy {
                 swaps++;
             }
         }
+        long endTime = System.nanoTime();
+        return new SortResult(getAlgorithmName(), arr, endTime - startTime, comparisons, swaps);
     }
 }
