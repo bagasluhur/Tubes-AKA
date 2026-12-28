@@ -227,45 +227,30 @@ public class BenchmarkRunner {
         }
     }
 
-    private static void exportToCsv(
-            List<BenchmarkRow> results,
-            String filePath) {
+    private static void exportToCsv(List<BenchmarkRow> results, String filePath) {
+    try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {
+        pw.println(
+                "   n,"
+                + "ss_best_ms,ss_avg_ms,ss_worst_ms,"
+                + "ss_best_comp,ss_avg_comp,ss_worst_comp,"
+                + "qs_best_ms,qs_avg_ms,qs_worst_ms,"
+                + "qs_best_comp,qs_avg_comp,qs_worst_comp"
+        );
 
-        try (PrintWriter pw =
-                new PrintWriter(new FileWriter(filePath))) {
-
-            // Header CSV.
-            pw.println(
-                    "n,"
-                    + "ss_best_ms,ss_avg_ms,ss_worst_ms,"
-                    + "ss_best_comp,ss_avg_comp,ss_worst_comp,"
-                    + "qs_best_ms,qs_avg_ms,qs_worst_ms,"
-                    + "qs_best_comp,qs_avg_comp,qs_worst_comp"
-            );
-
-            for (BenchmarkRow r : results) {
-
-                pw.printf(
-                        Locale.US,
-                        "%d,%.6f,%.6f,%.6f,%d,%d,%d,%.6f,%.6f,%.6f,%d,%d,%d%n",
-                        r.n, r.ssBestMs, r.ssAvgMs, r.ssWorstMs,
-                        r.ssBestComp, r.ssAvgComp, r.ssWorstComp,
-                        r.qsBestMs, r.qsAvgMs, r.qsWorstMs,
-                        r.qsBestComp, r.qsAvgComp, r.qsWorstComp
-                );
-            }
-
-            System.out.println(
-                    "\nHasil benchmark berhasil disimpan ke: "
-                    + filePath
-            );
-
-        } catch (IOException e) {
-
-            System.err.println(
-                    "Gagal menyimpan CSV benchmark: "
-                    + e.getMessage()
+        for (BenchmarkRow r : results) {
+            pw.printf(
+                    Locale.US,
+                    "%4d,%10.6f,%9.6f,%11.6f,%12d,%11d,%13d,%10.6f,%9.6f,%11.6f,%12d,%11d,%13d%n",
+                    r.n, r.ssBestMs, r.ssAvgMs, r.ssWorstMs,
+                    r.ssBestComp, r.ssAvgComp, r.ssWorstComp,
+                    r.qsBestMs, r.qsAvgMs, r.qsWorstMs,
+                    r.qsBestComp, r.qsAvgComp, r.qsWorstComp
             );
         }
+
+        System.out.println("\n[INFO] Hasil benchmark berhasil disimpan ke: " + filePath);
+    } catch (IOException e) {
+        System.err.println("[WARN] Gagal menyimpan CSV benchmark: " + e.getMessage());
     }
+}
 }
